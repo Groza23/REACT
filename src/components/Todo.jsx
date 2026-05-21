@@ -1,8 +1,9 @@
-import { use, useEffect, useState } from "react"
+import { use, useEffect, useState, useRef } from "react"
 import AddTaskForm from "../components/AddTaskForm"
 import SearchTaskForm from "../components/SearchTaskForm"
 import TodoInfo from "../components/TodoInfo"
 import TodoList from "../components/TodoList"
+import Button from "../components/Button"
 
 const Todo = () => {
 
@@ -22,6 +23,10 @@ const Todo = () => {
 
     const [newTaskTitle, setNewTaskTitle] = useState('')
     const [searchQuery, setSearchQuery] = useState('')
+
+    const newTaskInputRef = useRef(null)
+    const firstInCompleteTaskRef = useRef(null)
+    const firstInCompleteTaskId = tasks.find(({isDone}) => !isDone)?.id
 
     const deleteAllTasks = () => {
         const isConfirmed = confirm('Are you SURE ABOUT SEXY ANUS ANAL ?^^')
@@ -60,12 +65,17 @@ const Todo = () => {
             setTasks([...tasks, newTask])
             setNewTaskTitle('')
             setSearchQuery('')
+            newTaskInputRef.current.focus()
         }
     }
 
     useEffect (() => {
         localStorage.setItem('tasks', JSON.stringify(tasks))
     }, [tasks])
+
+    useEffect(() => {
+        newTaskInputRef.current.focus()
+    }, [])
 
     const clearSearchQuery = searchQuery.trim().toLowerCase()
     const filteredTasks = clearSearchQuery.length > 0
@@ -79,6 +89,7 @@ const Todo = () => {
      addTask={addTask}
      newTaskTitle={newTaskTitle}
      setNewTaskTitle={setNewTaskTitle}
+     newTaskInputRef={newTaskInputRef}
      />
     <SearchTaskForm
         searchQuery={searchQuery}
@@ -89,9 +100,15 @@ const Todo = () => {
         done = {tasks.filter(({isDone}) => isDone).length}
         onDeleteAllButtonClick = {deleteAllTasks}
     />
+    <Button
+        onClick={() => firstInCompleteTaskRef.current?.scrollIntoView({behavior: 'smooth'})}>
+        Показать первую невыполненную задачу
+    </Button>
     <TodoList
         tasks = {tasks}
         filteredTasks = {filteredTasks}
+        firstInCompleteTaskRef={firstInCompleteTaskRef}
+        firstInCompleteTaskId={firstInCompleteTaskId}
         onDeleteTaskButtonClick = {deleteTask}
         onTaskCompleteChange = {toggleTaskComplete}
      />
