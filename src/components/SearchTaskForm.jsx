@@ -1,22 +1,22 @@
+import { useContext } from "react";
+import Field from "../components/Field.jsx";
+import { TasksContext } from "../context/TasksContext.jsx";
+
 const SearchTaskForm = () => {
-    return (
-        <form className="todo__form">
-        <div className="todo__field field">
-          <label
-            className="field__label"
-            htmlFor="search-task"
-          >
-            Search task
-          </label>
-          <input
-            className="field__input"
-            id="search-task"
-            placeholder=" "
-            autoComplete="off"
-            type="search"
-          />
-        </div>
-      </form>
-    )
-}
+  const { searchQuery, setSearchQuery } = useContext(TasksContext);
+  return (
+    <form className="todo__form" onSubmit={(event) => event.preventDefault()}>
+      <Field
+        className="todo__field"
+        label="Search task"
+        id="search-task"
+        type="search"
+        value={searchQuery}
+        onInput={(event) => {
+          setSearchQuery(event.target.value);
+        }}
+      />
+    </form>
+  );
+};
 export default SearchTaskForm;
