@@ -1,49 +1,26 @@
-import TodoItem from "../components/TodoItem"
+import { memo, useContext } from "react";
+import TodoItem from "../components/TodoItem";
+import { TasksContext } from "../context/TasksContext";
 
 const TodoList = () => {
-    const hasTasks = true;
+  const { tasks, filteredTasks } = useContext(TasksContext);
 
-    if (!hasTasks) {
-        return <div className="todo__empty-message"></div>
-    }
-    return (
-        <ul className="todo__list">
-        <TodoItem />
-        <li className="todo__item todo-item">
-          <input
-            className="todo-item__checkbox"
-            id="task-2"
-            type="checkbox"
-          />
-          <label
-            className="todo-item__label"
-            htmlFor="task-2"
-          >
-            Task 2
-          </label>
-          <button
-            className="todo-item__delete-button"
-            aria-label="Delete"
-            title="Delete"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M15 5L5 15M5 5L15 15"
-                stroke="#757575"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-        </li>
-      </ul>
-    )
-}
-export default TodoList;
+  const hasTasks = tasks.length > 0;
+  const emptyFilteredTasks = filteredTasks?.length === 0;
+
+  if (!hasTasks) {
+    return <div className="todo__empty-message"> Задач пока нет!</div>;
+  }
+
+  if (hasTasks && emptyFilteredTasks) {
+    return <div className="todo__empty-message"> Tasks not found!</div>;
+  }
+  return (
+    <ul className="todo__list">
+      {(filteredTasks ?? tasks).map((task) => (
+        <TodoItem className="todo__item" key={task.id} {...task} />
+      ))}
+    </ul>
+  );
+};
+export default memo(TodoList);
