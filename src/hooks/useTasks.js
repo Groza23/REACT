@@ -15,6 +15,8 @@ const useTasks = () => {
 
   const [newTaskTitle, setNewTaskTitle] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [disappearingTaskId, setDisappearingTaskID] = useState(null)
+  const [appearingTaskId, setAppearingTaskID] = useState(null)
 
   const newTaskInputRef = useRef(null);
 
@@ -30,7 +32,11 @@ const useTasks = () => {
   const deleteTask = useCallback((taskId) => {
      tasksAPI.delete(taskId)
      .then(() => {
-        setTasks(tasks.filter((task) => task.id !== taskId))
+        setDisappearingTaskID(taskId)
+        setTimeout(() => {
+          setTasks(tasks.filter((task) => task.id !== taskId))
+          setDisappearingTaskID(null)
+        }, 400)
       })
     },
     [tasks],
@@ -59,11 +65,16 @@ const useTasks = () => {
         isDone: false,
       };
 
-      tasksAPI.add(newTask).then((addedTask) => {
-          setTasks((prevTasks) => [...prevTasks, addedTask]);
-          setNewTaskTitle("");
-          setSearchQuery("");
-          newTaskInputRef.current.focus();
+      tasksAPI.add(newTask)
+        .then((addedTask) => {
+            setTasks((prevTasks) => [...prevTasks, addedTask]);
+            setNewTaskTitle("");
+            setSearchQuery("");
+            newTaskInputRef.current.focus();
+            setAppearingTaskID(addedTask.id)
+            setTimeout(() => {
+              setAppearingTaskID(null)
+            }, 400)
         })
 
 
@@ -98,6 +109,8 @@ const useTasks = () => {
     setSearchQuery,
     newTaskInputRef,
     addTask,
+    disappearingTaskId,
+    appearingTaskId,
   };
 };
 

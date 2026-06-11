@@ -11,11 +11,17 @@ const TodoItem = (props) => {
     firstInCompleteTaskId,
     deleteTask,
     toggleTaskComplete,
+    disappearingTaskId,
+    appearingTaskId,
   } = useContext(TasksContext);
 
   return (
     <li
-      className={`${styles.todoItem} ${className}`}
+      className={`${styles.todoItem}
+       ${className}
+       ${disappearingTaskId === id ? styles.isDisappearing : ''}
+       ${appearingTaskId === id ? styles.isAppearing : ''}
+       `}
       ref={id === firstInCompleteTaskId ? firstInCompleteTaskRef : null}
     >
       <input
@@ -30,7 +36,7 @@ const TodoItem = (props) => {
       <label className={`${styles.label} visually-hidden`} htmlFor={id}>
         {title}
       </label>
-      <RouterLink to={`/tasks/${id}`} aria-label="Task detail page">
+      <RouterLink className={isDone ? styles.completed : ""} to={`/tasks/${id}`} aria-label="Task detail page">
       {title}
       </RouterLink>
       <button
