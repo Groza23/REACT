@@ -1,4 +1,4 @@
-.todo-item {
+.todoItem {
   display: flex;
   align-items: center;
   column-gap: 12px;
@@ -10,22 +10,34 @@
     background-color: var(--color-gray-1);
   }
 
-  &.is-disappearing {
+  &.isDisappearing {
     opacity: 0;
     translate: 0 -75%;
     transition-duration: calc(var(--transition-duration) * 2);
     pointer-events: none;
 
-    & ~ .todo-item {
+    & ~ .todoItem {
       translate: 0 calc((100% + var(--todoListRowGap)) * -1);
       transition-delay: var(--transition-duration);
       transition-duration: var(--transition-duration);
       pointer-events: none;
     }
   }
+
+  &.isAppearing {
+    animation: appear calc(var(--transition-duration) * 2);
+    pointer-events: none;
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        translate: 0 -75%;
+      }
+    }
+  }
 }
 
-.todo-item__checkbox {
+.checkbox {
   flex-shrink: 0;
   appearance: none;
   position: relative;
@@ -34,16 +46,6 @@
   margin: 0;
   border: 1px solid var(--color-gray-4);
   border-radius: 4px;
-
-  &:checked {
-    background-color: var(--color-dark-2);
-    border-color: var(--color-dark-2);
-
-    & + .todo-item__label {
-      color: var(--color-gray-4);
-      text-decoration: line-through;
-    }
-  }
 
   &:not(:checked) {
     &::after {
@@ -63,12 +65,12 @@
   }
 }
 
-.todo-item__label {
+.label {
   width: 100%;
   pointer-events: none;
 }
 
-.todo-item__delete-button {
+.deleteButton {
   flex-shrink: 0;
   display: inline-flex;
   justify-content: center;
@@ -94,4 +96,9 @@
   * {
     pointer-events: none;
   }
+}
+
+.completed {
+  text-decoration: line-through;
+  color: var(--color-gray-4);
 }
